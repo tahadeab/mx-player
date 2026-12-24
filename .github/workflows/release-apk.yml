@@ -21,9 +21,10 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
       - name: Install Android SDK components
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" || true
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: current
@@ -40,3 +41,4 @@ jobs:
           TAG="${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --generate-notes --title "MX Player $TAG"
           gh release upload "$TAG" release-assets/mx-player-debug.apk --clobber
+
