@@ -4,6 +4,8 @@
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=flat&logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![Android](https://img.shields.io/badge/Android-API%2024%2B-3DDC84?style=flat&logo=android&logoColor=white)](https://developer.android.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/tahadeab/mx-player/actions/workflows/android-ci.yml/badge.svg)](https://github.com/tahadeab/mx-player/actions/workflows/android-ci.yml)
+[![Release APK](https://github.com/tahadeab/mx-player/actions/workflows/release-apk.yml/badge.svg)](https://github.com/tahadeab/mx-player/actions/workflows/release-apk.yml)
 
 A feature-rich offline-first **MX Player–style media player** for Android, built with **Kotlin**, **Jetpack Compose**, **Media3 (ExoPlayer)** and **Room**.
 
