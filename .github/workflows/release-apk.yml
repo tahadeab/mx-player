@@ -15,6 +15,11 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+      KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -28,22 +33,38 @@ jobs:
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
+      - name: Prepare signing keystore
+        if: env.KEYSTORE_B64 != ''
+        run: |
+          echo "$KEYSTORE_B64" | base64 --decode > my-upload-key.jks
+          echo "KEYSTORE_PATH=${{ github.workspace }}/my-upload-key.jks" >> "$GITHUB_ENV"
       - name: Generate debug keystore
         run: |
           keytool -genkeypair -v -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: current
-      - name: Build debug APK
+      - name: Build signed release APK
+        if: env.KEYSTORE_B64 != ''
+        run: gradle assembleRelease --no-daemon --stacktrace
+      - name: Build debug APK (no signing secrets configured)
+        if: env.KEYSTORE_B64 == ''
         run: gradle assembleDebug --no-daemon --stacktrace
-      - name: Rename APK
+      - name: Collect APK
         run: |
           mkdir -p release-assets
-          cp app/build/outputs/apk/debug/app-debug.apk release-assets/mx-player-debug.apk
+          if [ -f app/build/outputs/apk/release/app-release.apk ]; then
+            cp app/build/outputs/apk/release/app-release.apk release-assets/noor-player-release.apk
+            echo "APK_FILE=release-assets/noor-player-release.apk" >> "$GITHUB_ENV"
+          else
+            cp app/build/outputs/apk/debug/app-debug.apk release-assets/noor-player-debug.apk
+            echo "APK_FILE=release-assets/noor-player-debug.apk" >> "$GITHUB_ENV"
+          fi
+          sha256sum "$APK_FILE" > "$APK_FILE.sha256"
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --generate-notes --title "MX Player $TAG"
-          gh release upload "$TAG" release-assets/mx-player-debug.apk --clobber
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --generate-notes --title "Noor Player $TAG"
+          gh release upload "$TAG" "$APK_FILE" "$APK_FILE.sha256" --clobber

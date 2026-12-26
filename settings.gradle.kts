@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "MX Player"
+rootProject.name = "Noor Player"
 
 include(":app")

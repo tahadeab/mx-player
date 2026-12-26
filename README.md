@@ -1,15 +1,18 @@
-# MX Player — Android Media Player 🎬
+# Noor Player — Android Media Player 🎬
 
-[![Release](https://img.shields.io/github/v/release/tahadeab/mx-player?style=flat&logo=github)](https://github.com/tahadeab/mx-player/releases/latest)
+> **In 30 seconds:** an offline-first Android media player (Kotlin · Jetpack Compose · Media3/ExoPlayer · Room) with gesture controls, multi-audio, subtitles, a private vault and an equalizer.
+> **Download:** [latest release APK](https://github.com/tahadeab/noor-player/releases/latest) · **Inspiration:** classic MX Player UX, fully original code and branding (not affiliated with MX Player).
+
+[![Release](https://img.shields.io/github/v/release/tahadeab/noor-player?style=flat&logo=github)](https://github.com/tahadeab/noor-player/releases/latest)
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=flat&logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![Android](https://img.shields.io/badge/Android-API%2024%2B-3DDC84?style=flat&logo=android&logoColor=white)](https://developer.android.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![CI](https://github.com/tahadeab/mx-player/actions/workflows/android-ci.yml/badge.svg)](https://github.com/tahadeab/mx-player/actions/workflows/android-ci.yml)
-[![Release APK](https://github.com/tahadeab/mx-player/actions/workflows/release-apk.yml/badge.svg)](https://github.com/tahadeab/mx-player/actions/workflows/release-apk.yml)
+[![CI](https://github.com/tahadeab/noor-player/actions/workflows/android-ci.yml/badge.svg)](https://github.com/tahadeab/noor-player/actions/workflows/android-ci.yml)
+[![Release APK](https://github.com/tahadeab/noor-player/actions/workflows/release-apk.yml/badge.svg)](https://github.com/tahadeab/noor-player/actions/workflows/release-apk.yml)
 
-A feature-rich offline-first **MX Player–style media player** for Android, built with **Kotlin**, **Jetpack Compose**, **Media3 (ExoPlayer)** and **Room**.
+A feature-rich offline-first **Android media player** built with **Kotlin**, **Jetpack Compose**, **Media3 (ExoPlayer)** and **Room**.
 
 It plays local videos and audio, supports network streams, subtitles, gesture controls, a private vault and an audio equalizer — all in a modern Material 3 interface.
 
@@ -86,8 +89,8 @@ app/src/main/java/com/example/
 ### Build & run
 
 ```bash
-git clone https://github.com/tahadeab/mx-player.git
-cd mx-player
+git clone https://github.com/tahadeab/noor-player.git
+cd noor-player
 ./gradlew assembleDebug
 ```
 
